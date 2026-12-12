@@ -2,6 +2,7 @@
 <?php
 
 class Barang {
+    // Class untuk mengelola data inventaris barang.
 
     // Property
     private $conn;
