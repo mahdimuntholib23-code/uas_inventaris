@@ -1,9 +1,11 @@
 
-<?php
+<?php:
+// Halaman utama sistem inventaris barang
 include 'koneksi.php';
 include 'BARANG.php';
 
 $barang = new Barang($conn);
+// Membuat objek untuk mengelola data inventaris barang.
 
 $cari = $_GET['cari'] ?? '';
 $kata = "%$cari%";
