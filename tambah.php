@@ -4,7 +4,7 @@ include 'koneksi.php';
 include 'Barang.php';
 
 $barang = new Barang($conn);
-
+//Memproses penambahan barang baru.
 if (isset($_POST['simpan'])) {
     $kode = $_POST['kode_barang'];
     $nama = $_POST['nama_barang'];
