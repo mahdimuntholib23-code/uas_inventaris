@@ -1,5 +1,6 @@
 
 <?php
+//Memproses penghapusan data barang.
 include 'koneksi.php';
 
 $id = $_GET['id'];
