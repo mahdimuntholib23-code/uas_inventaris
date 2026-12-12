@@ -1,19 +1,25 @@
 
-<?php:
-// Halaman utama sistem inventaris barang
+<?php
+
 include 'koneksi.php';
 include 'BARANG.php';
 
 $barang = new Barang($conn);
-// Membuat objek untuk mengelola data inventaris barang.
 
-$cari = $_GET['cari'] ?? '';
-$kata = "%$cari%";
+// NILAI AWAL
+$total = 0;
+$totalStok = 0;
+$cari = "";
+$kata = "";
+$query = [];
 
-$query = $barang->cariBarang($cari);
-
+// JALANKAN FUNGSI
 $total = $barang->hitungbarang();
 $totalStok = $barang->hitungStok();
+
+$cari = isset($_GET["cari"]) ? $_GET["cari"] : "";
+$kata = "%$cari%";
+$query = $barang->cariBarang($cari);
 ?>
 
 <!DOCTYPE html>
@@ -115,7 +121,10 @@ body {
     <div class="row g-3">
 
     <?php if (mysqli_num_rows($query) > 0) { ?>
-        <?php while ($data = mysqli_fetch_assoc($query)) { ?>
+        <?php while ($data = mysqli_fetch_assoc($query)) { 
+            $status =
+$barang->validasiBarang($data['stok'], $data['harga']);
+?>
 
         <div class="col-12 col-md-6 col-xl-4">
             <div class="card item-card p-3 h-100">
@@ -132,7 +141,8 @@ body {
                 </p>
 
                 <?php
-$status = $barang->validasiBarang($data['stok'], $data['harga']);
+$status = 
+$barang->validasiBarang($data['stok'], $data['harga']);
 ?>
 
 <p class="mb-1">
